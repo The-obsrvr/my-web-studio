@@ -2,6 +2,8 @@
 
 Hosted on GitHub Pages at <https://siddharth-bhargava.com>.
 
+The website has initially been created with the help of Lovable App. 
+
 ## Local development
 
 ```bash
