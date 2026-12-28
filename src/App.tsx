@@ -27,9 +27,9 @@ const SECTIONS: Section[] = [
 
 const PROFILE = {
   fullName: "Siddharth Bhargava",
-  title: "Pursuing PhD in Computational Science · NLP Engineer",
+  title: "Pursuing PhD in Computer Science · NLP Engineer",
   tagline:
-    "Reasoning in Multi-Party Multi-threaded Long Conversations.",
+    "Reasoning in Multi-Party Multi-threaded Long Form Content.",
   email: "sddhrth.bhargava@gmail.com",
   linkedin: "https://www.linkedin.com/in/sddhrthbhargava/",
   github: "https://github.com/The-obsrvr",
@@ -57,22 +57,24 @@ type Experience = {
 
 const EXPERIENCES: Experience[] = [
   {
-    title: "PhD Researcher",
+    title: "PhD Student Researcher",
     place: " — Department of Computer Science",
-    duration: "2023 — 2026",
+    duration: "Sep 2023 — Sep 2026",
     supervisor: "Dr. Sara Tonelli",
     link: "https://dh.fbk.eu/",
     tasks: [
-      "Designing stance-detection models for political argumentation.",
-      "Curating and annotating multilingual debate corpora.",
-      "Publishing at NLP and computational social science venues.",
-      "Supervising MSc thesis students on adjacent topics.",
+      "Built NARS and its successor POLIBRA, open-source neuro-symbolic systems that convert raw discussions into support/attack argument graphs and reason over them, using locally hosted LLMs under 30B parameters.",
+      "Created and released CMV2BAS, a dataset of 384 online discussions with 24,407 argument units and 48,166 support/attack relations, using a retrieval and LLM extraction pipeline.",
+      "Benchmarked fine-tuned models against prompted 12--14B LLMs (Qwen, DeepSeek, Gemma) across three corpora (1,068 conversations); the strongest LLM setup produced schema-valid output for 100\\% of test cases.",
+      "Designed, as sole author, a retrieval-augmented Qwen3-8B pipeline for bilingual UN resolutions; placed joint\n"+
+      "  3rd of 8 teams in the ArgMining 2026 shared task.",
+      "Presented research at conferences, workshops, science fairs and training schools across the HYBRIDS network.",
     ],
   },
   {
-    title: "Data Scientist",
-    place: "Company Name — City",
-    duration: "2021 — 2023",
+    title: "Research Assistant, ",
+    place: "Database Systems Lab — LMU, Munich",
+    duration: "Sep 2020 — Oct 2021",
     tasks: [
       "Built production NLP pipelines for text classification at scale.",
       "Owned experimentation framework and A/B evaluation.",
