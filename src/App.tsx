@@ -29,7 +29,7 @@ const PROFILE = {
   fullName: "Siddharth Bhargava",
   title: "Pursuing PhD in Computer Science · NLP Engineer",
   tagline:
-    "Reasoning in Multi-Party Multi-threaded Long Form Content.",
+    "Reasoning in multi-party, multi-threaded, long-form content.",
   email: "sddhrth.bhargava@gmail.com",
   linkedin: "https://www.linkedin.com/in/sddhrthbhargava/",
   github: "https://github.com/The-obsrvr",
@@ -57,61 +57,40 @@ type Experience = {
 
 const EXPERIENCES: Experience[] = [
   {
-    title: "PhD Student Researcher",
-    place: " — Department of Computer Science",
+    title: "Marie Skłodowska-Curie Doctoral Researcher, NLP",
+    place: "Fondazione Bruno Kessler (EU/UKRI HYBRIDS network) — Trento, Italy",
     duration: "Sep 2023 — Sep 2026",
     supervisor: "Dr. Sara Tonelli",
     link: "https://dh.fbk.eu/",
     tasks: [
       "Built NARS and its successor POLIBRA, open-source neuro-symbolic systems that convert raw discussions into support/attack argument graphs and reason over them, using locally hosted LLMs under 30B parameters.",
       "Created and released CMV2BAS, a dataset of 384 online discussions with 24,407 argument units and 48,166 support/attack relations, using a retrieval and LLM extraction pipeline.",
-      "Benchmarked fine-tuned models against prompted 12--14B LLMs (Qwen, DeepSeek, Gemma) across three corpora (1,068 conversations); the strongest LLM setup produced schema-valid output for 100\\% of test cases.",
-      "Designed, as sole author, a retrieval-augmented Qwen3-8B pipeline for bilingual UN resolutions; placed joint\n"+
-      "  3rd of 8 teams in the ArgMining 2026 shared task.",
+      "Benchmarked fine-tuned models against prompted 12–14B LLMs (Qwen, DeepSeek, Gemma) across three corpora (1,068 conversations); the strongest LLM setup produced schema-valid output for 100% of test cases.",
+      "Designed, as sole author, a retrieval-augmented Qwen3-8B pipeline for bilingual UN resolutions; placed joint 3rd of 8 teams in the ArgMining 2026 shared task.",
       "Presented research at conferences, workshops, science fairs and training schools across the HYBRIDS network.",
     ],
   },
   {
-    title: "Research Assistant, ",
-    place: "Database Systems Lab — LMU, Munich",
+    title: "Research Assistant",
+    place: "Database Systems Lab, LMU Munich — Munich, Germany",
     duration: "Sep 2020 — Oct 2021",
     tasks: [
-      "Built production NLP pipelines for text classification at scale.",
-      "Owned experimentation framework and A/B evaluation.",
-      "Partnered with product to translate research into features.",
+      "Trained and benchmarked Transformer argument-strength models (PyTorch Lightning, multi-GPU, Ray Tune, MLflow).",
+      "Co-authored a paper on argument mining in peer reviews, published at AAAI 2021.",
     ],
   },
   {
-    title: "Research Assistant",
-    place: "Research Lab — City",
-    duration: "2020 — 2021",
+    title: "Data Science Intern",
+    place: "Siemens Advanta Consulting — Munich, Germany",
+    duration: "Nov 2020 — May 2021",
     tasks: [
-      "Contributed to argument mining and discourse analysis projects.",
-      "Co-authored two peer-reviewed workshop papers.",
+      "Built a reinforcement-learning agent (PyTorch, Gym) for low-supply reordering, weighing season, storage and cost.",
     ],
   },
 ];
 
-const MORE_EXPERIENCES: Experience[] = [
-  {
-    title: "Teaching Assistant — Machine Learning",
-    place: "Your University",
-    duration: "2022 — 2023",
-    tasks: [
-      "Led weekly lab sessions on supervised learning and evaluation.",
-      "Designed coursework on model calibration and error analysis.",
-    ],
-  },
-  {
-    title: "Freelance ML Consultant",
-    place: "Independent",
-    duration: "2020 — 2022",
-    tasks: [
-      "Advised early-stage teams on NLP prototypes and data pipelines.",
-      "Ran short training workshops on applied ML for non-technical staff.",
-    ],
-  },
-];
+// Older roles go here. The "Load more" button only appears when this list has entries.
+const MORE_EXPERIENCES: Experience[] = [];
 
 type Project = {
   id: string;
@@ -126,49 +105,49 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    id: "stance-detector",
-    title: "Political Stance Detector",
+    id: "polibra",
+    title: "POLIBRA",
     image: project01,
     summary:
-      "Transformer-based classifier that identifies the stance of argumentative statements toward contested political claims.",
-    duration: "6 months · 2024",
+      "Open-source framework that turns raw discussions into graphs of supporting and attacking arguments, then reasons over them.",
+    duration: "2024 — 2026",
     features: [
-      "Multilingual fine-tuning on parliamentary debates",
-      "Calibrated confidence scoring",
-      "Explanation via attention rationales",
+      "Neural stage: segmentation, retrieval of candidate pairs and LLM-based relation prediction",
+      "Symbolic stage: argument strength scoring and propagation through the graph",
+      "Runs on locally hosted LLMs under 30B parameters",
     ],
-    scope: "Research prototype, released as an open-source Python package.",
-    repo: "https://github.com/your-handle/stance-detector",
+    scope: "Python, Docker, Ollama. MIT licence. Successor to NARS (EKAW 2026).",
+    repo: "https://github.com/The-obsrvr/POLIBRA",
   },
   {
-    id: "argument-graph",
-    title: "Argument Graph Explorer",
+    id: "hybridarguer",
+    title: "HybridArguer",
     image: project02,
     summary:
-      "Interactive tool that reconstructs argument graphs from long-form political texts and lets researchers explore them.",
-    duration: "4 months · 2023",
+      "Retrieval-augmented LLM pipeline that reconstructs the argument structure of long, bilingual UN resolutions.",
+    duration: "2026",
     features: [
-      "Claim / premise extraction pipeline",
-      "Force-directed graph interface",
-      "Export to JSON-LD for downstream analysis",
+      "Paragraph classification, multi-label tagging and relation prediction",
+      "Embedding-based retrieval to narrow the candidates given to the LLM",
+      "Iterative prompting of Qwen3-8B for more consistent output",
     ],
-    scope: "Full-stack: Python backend, React frontend, dockerised deployment.",
-    repo: "https://github.com/your-handle/argument-graph",
+    scope: "Sole-author system. Joint 3rd of 8 teams in the ArgMining 2026 shared task.",
+    repo: "https://github.com/The-obsrvr/ArgStructurePredictionInUNResol",
   },
   {
-    id: "debate-corpus",
-    title: "Debate Corpus Toolkit",
+    id: "cmv2bas",
+    title: "CMV2BAS Data Pipeline",
     image: project03,
     summary:
-      "Reusable pipeline for scraping, aligning and annotating parliamentary debate transcripts across languages.",
-    duration: "3 months · 2023",
+      "End-to-end pipeline that converts ChangeMyView discussions into bipolar argument structures.",
+    duration: "2026",
     features: [
-      "Scrapers for 5 national parliaments",
-      "Speaker & party metadata linking",
-      "Annotation schema for stance and argumentative role",
+      "384 discussions with 24,407 argument units",
+      "48,166 support and attack relations",
+      "Thread selection, cleaning and pseudonymised users",
     ],
-    scope: "Data engineering + annotation tooling. Used in two publications.",
-    repo: "https://github.com/your-handle/debate-corpus",
+    scope: "Dataset and code, built on the Webis ChangeMyView 2020 corpus. CC BY 4.0.",
+    repo: "https://github.com/The-obsrvr/CMV-BAS-Data-Pipeline",
   },
 ];
 
@@ -183,31 +162,53 @@ type Research = {
 
 const RESEARCH: Research[] = [
   {
-    title: "Stance Identification in Political Argumentation: A Contrastive Approach",
-    authors: "Your Name, Co-author, Supervisor",
-    venue: "ACL Workshop on Argument Mining",
-    year: "2024",
+    title:
+      "Have You Been Convinced? A Neuro-symbolic Argumentation Reasoning Approach to Detecting Persuasiveness in ChangeMyView Discussions",
+    authors: "S. Bhargava, S. Tonelli, P. Martín-Rodilla",
+    venue: "EKAW",
+    year: "2026",
     summary:
-      "Introduces a contrastive fine-tuning objective for stance detection that improves cross-topic generalisation.",
-    link: "#",
+      "Introduces NARS, which builds argument graphs from online discussions and reasons over them to detect whether someone changed their view.",
+    link: "https://doi.org/10.1007/978-3-032-41614-8_15",
   },
   {
-    title: "Cross-lingual Transfer for Argument Component Detection",
-    authors: "Your Name, Co-author",
-    venue: "EMNLP Findings",
-    year: "2023",
+    title:
+      "Argument Structure Prediction in Online Conversations: A Comparative Study of Modeling Paradigms and Task Architectures",
+    authors: "S. Bhargava, S. Tonelli, P. Martín-Rodilla, J. Parapar",
+    venue: "CMNA",
+    year: "2026",
     summary:
-      "Evaluates multilingual encoders for argument mining across five European parliaments.",
-    link: "#",
+      "Compares fine-tuned models with prompted LLMs on three dialogue corpora, and finds that identifying relations between arguments is the main bottleneck.",
+    link: "https://arxiv.org/abs/2609.39225",
   },
   {
-    title: "A Corpus of Annotated Parliamentary Debates",
-    authors: "Your Name et al.",
-    venue: "LREC",
+    title:
+      "HybridArguer at UZH Shared Task 2026: Argument Structure Modeling in Bilingual UN Resolutions with Retrieval-Augmented and Iterative LLM Reasoning",
+    authors: "S. Bhargava",
+    venue: "ArgMining Workshop at ACL",
+    year: "2026",
+    summary:
+      "Describes a shared-task system that combines retrieval with iterative prompting of an open 8B-parameter LLM.",
+    link: "https://aclanthology.org/2026.argmining-1.17/",
+  },
+  {
+    title: "Towards a Holistic View on Argument Quality Prediction",
+    authors:
+      "M. Fromm, M. Berrendorf, J. Reiml, I. Mayerhofer, S. Bhargava, E. Faerman, T. Seidl",
+    venue: "arXiv preprint",
     year: "2022",
     summary:
-      "Presents a publicly released, richly annotated corpus of political debates with stance and rhetorical role labels.",
-    link: "#",
+      "Examines how well argument quality models generalise across domains and how they relate to other argument mining tasks.",
+    link: "https://arxiv.org/abs/2205.09803",
+  },
+  {
+    title: "Argument Mining Driven Analysis of Peer-Reviews",
+    authors: "M. Fromm, E. Faerman, M. Berrendorf, S. Bhargava, et al.",
+    venue: "AAAI",
+    year: "2021",
+    summary:
+      "Applies argument mining to scientific peer reviews to find the passages that matter most for the publication decision.",
+    link: "https://ojs.aaai.org/index.php/AAAI/article/view/16607",
   },
 ];
 
@@ -219,41 +220,37 @@ const EDUCATION: Array<{
   notes?: string;
 }> = [
   {
-    degree: "PhD, Computer Science (in progress)",
-    place: "Your University",
-    year: "2023 —",
-    notes: "Thesis: Identifying stances of argumentative opinions in political discourse.",
+    degree: "PhD, Computer Science (NLP)",
+    place: "Universidade da Coruña, hosted at Fondazione Bruno Kessler",
+    year: "2023 — expected 2027",
+    notes: "Thesis: Identifying the Stance of Argumentative Opinions in Political Discourse.",
   },
   {
-    degree: "MSc, Data Science / AI",
-    place: "Your University",
-    year: "2021",
-    courses: ["Machine Learning", "NLP", "Statistical Inference", "Deep Learning"],
+    degree: "MSc, Data Science (Elite Programme)",
+    place: "Ludwig-Maximilians-Universität (LMU) München",
+    year: "2019 — 2022",
+    notes: "Thesis: Generalization in Diversity-Aware Argument Strength Models.",
   },
   {
-    degree: "BSc, Computer Science",
-    place: "Your University",
-    year: "2019",
-    courses: ["Algorithms", "Databases", "Linear Algebra", "Software Engineering"],
+    degree: "BTech, Computer Science & Engineering",
+    place: "Vellore Institute of Technology",
+    year: "2015 — 2019",
   },
 ];
 
-
 const TECH_SKILLS = [
-  "Python", "PyTorch", "Hugging Face", "scikit-learn", "R",
-  "NLP / LLMs", "Argument mining", "SQL", "Docker", "Git",
-  "TypeScript / React", "LaTeX",
+  "Python", "SQL", "C++", "Bash", "PyTorch", "PyTorch Lightning",
+  "Hugging Face", "scikit-learn", "LLMs / RAG", "Argument mining",
+  "Ollama", "Docker", "Git", "MLflow", "Ray Tune", "LaTeX",
 ];
 
 const SOFT_SKILLS = [
-  "Research communication", "Mentoring", "Cross-disciplinary collaboration",
-  "Teaching", "Scientific writing", "Public speaking",
+  "Research communication", "Cross-disciplinary collaboration",
+  "Scientific writing", "Public speaking",
 ];
 
 const VOLUNTEER = [
-  "Reviewer, ACL / EMNLP workshops (2023 — )",
-  "Co-organiser, local NLP reading group",
-  "STEM outreach volunteer with high-school students",
+  "Reviewer and Editor, Online Handbook of Argumentation for AI (OHAAI)",
 ];
 
 type NewsTag = "Achievement" | "Communication" | "Dissemination" | "Exploitation";
@@ -267,27 +264,27 @@ const NEWS_TAG_STYLES: Record<NewsTag, string> = {
 
 const NEWS: Array<{ date: string; title: string; tags: NewsTag[] }> = [
   {
-    date: "MAY 2026",
-    title: "Invited talk on stance detection at [Venue].",
-    tags: ["Communication"],
+    date: "OCT 2026",
+    title: "Preprint of our EKAW 2026 paper on detecting persuasiveness is on arXiv.",
+    tags: ["Dissemination"],
   },
   {
-    date: "MAR 2026",
-    title: "Paper accepted at the ACL Argument Mining workshop.",
+    date: "SEP 2026",
+    title: "Preprint of our CMNA 2026 paper on argument structure prediction is on arXiv.",
+    tags: ["Dissemination"],
+  },
+  {
+    date: "JUL 2026",
+    title: "HybridArguer published at the ArgMining workshop at ACL 2026, placing joint 3rd of 8 teams in the shared task.",
     tags: ["Achievement", "Dissemination"],
-  },
-  {
-    date: "JAN 2026",
-    title: "Released v0.2 of the Debate Corpus Toolkit.",
-    tags: ["Exploitation"],
   },
 ];
 
 /* Resume downloads — drop the matching PDFs in /public/resume/ */
 const RESUME_OPTIONS: { label: string; file: string; description: string }[] = [
   { label: "1-page CV", file: "/resume/resume-1page.pdf", description: "Concise summary" },
-  { label: "2-page CV", file: "/resume/resume-2page.pdf", description: "Professional detail" },
-  { label: "Academic CV", file: "/resume/resume-academic.pdf", description: "Full academic record" },
+  // { label: "2-page CV", file: "/resume/resume-2page.pdf", description: "Professional detail" },
+  // { label: "Academic CV", file: "/resume/resume-academic.pdf", description: "Full academic record" },
 ];
 
 /* ----------------------------- COMPONENT ----------------------------- */
@@ -452,6 +449,9 @@ function Hero() {
           </h1>
           <p className="font-mono text-xs text-accent uppercase tracking-widest animate-reveal [animation-delay:350ms]">
             {PROFILE.title}
+          </p>
+          <p className="text-lg md:text-xl text-muted-foreground text-pretty animate-reveal [animation-delay:400ms]">
+            {PROFILE.tagline}
           </p>
           <div className="pt-4 flex flex-wrap gap-4 animate-reveal [animation-delay:450ms]">
             {[
@@ -730,7 +730,7 @@ function Projects() {
 
 function Research() {
   const [showAll, setShowAll] = useState(false);
-  const LIMIT = 3;
+  const LIMIT = 6;
   const visible = showAll ? RESEARCH : RESEARCH.slice(0, LIMIT);
   const hidden = Math.max(0, RESEARCH.length - LIMIT);
   return (
@@ -892,7 +892,7 @@ function Contact() {
         <div className="space-y-8">
           <h2 className="text-5xl font-display italic">Get in touch.</h2>
           <p className="text-background/70 max-w-md">
-            Open to research collaborations, guest lectures, reviewing invitations, and conversations about NLP for political discourse.
+            Open to Applied Scientist, NLP Engineer and Data Scientist roles in Europe. Also happy to hear about research collaborations, guest lectures, reviewing invitations, and conversations about NLP for political discourse.
           </p>
           <div className="space-y-2">
             <p className="text-2xl">{PROFILE.fullName}</p>
