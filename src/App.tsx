@@ -447,10 +447,10 @@ function Hero() {
           <h1 className="text-5xl md:text-7xl font-display italic leading-[0.95] text-balance animate-reveal [animation-delay:250ms]">
             {PROFILE.fullName}
           </h1>
-          <p className="font-mono text-xs text-accent uppercase tracking-widest animate-reveal [animation-delay:350ms]">
+          <p className="font-mono text-sm font-medium text-foreground uppercase tracking-widest [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] animate-reveal [animation-delay:350ms]">
             {PROFILE.title}
           </p>
-          <p className="text-lg md:text-xl text-muted-foreground text-pretty animate-reveal [animation-delay:400ms]">
+          <p className="text-lg md:text-xl text-foreground/90 text-pretty [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] animate-reveal [animation-delay:400ms]">
             {PROFILE.tagline}
           </p>
           <div className="pt-4 flex flex-wrap gap-4 animate-reveal [animation-delay:450ms]">
